@@ -62,3 +62,13 @@ Après autorisation et déploiement :
 5. contrôler les logs avec rétention limitée et champs sensibles masqués.
 
 À la fin de la démo, demander explicitement si les ressources sont conservées ou nettoyées.
+
+## Résultat du preview déployé
+
+- Client HTTPS : https://preview-lf7u--beumerang-foufou-web.amplify.app
+- WSS : `wss://d3kp759urqvopx.cloudfront.net/ws`
+- Deployment Amplify : `cpce9qlcyn`, environnement `preview`, statut `SUCCEEDED` ; aucun deployment production.
+- EC2 dédiée : `i-07789c608e0d86dd7`, en cours d’exécution, Systems Manager `Online`.
+- CloudFront : `E27F9AYXRYXPLT`, statut `Deployed`.
+- Tests validés avec Chromium : page HTTPS, solo, deux navigateurs « Connecté », tir et round, sans erreur JavaScript.
+- Les nouvelles ressources sont conservées selon le choix validé. Les anciennes ressources n’ont pas été modifiées.

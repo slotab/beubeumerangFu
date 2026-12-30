@@ -1,0 +1,7 @@
+aws_region      = "eu-north-1"
+project_repo_url = "https://github.com/slotab/beubeumerangFu.git"
+project_ref      = "7b383e0e4a211d8da3fe59da1176cb2f831c5d53"
+instance_type    = "t3.micro"
+ssh_cidr         = ""
+waf_rate_limit   = 1000
+waf_evaluation_window_sec = 300

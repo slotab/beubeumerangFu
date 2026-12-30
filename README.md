@@ -63,10 +63,18 @@ shared/   Constantes, types, protocole et moteur de règles pur
 server/   Serveur HTTP/WebSocket autoritaire et tests d’intégration
 web/      Client Phaser, menu, rendu et interpolation
 deploy/   Configuration Nginx du proxy WebSocket
-infra/    Notes d’infrastructure AWS (aucune ressource créée)
+infra/    Infrastructure Terraform du preview AWS dédié
 docs/     Guide de déploiement et références
 ```
 
 ## AWS
 
-Le guide [Deployment AWS](docs/DEPLOIEMENT_AWS.md) documente l’inventaire et les prérequis. **Aucune ressource AWS n’est créée par ce dépôt local.** Un preview Amplify/EC2/CloudFront nécessite une autorisation explicite séparée ; la production ne doit pas être déployée sans confirmation distincte.
+Le guide [Deployment AWS](docs/DEPLOIEMENT_AWS.md) documente l’inventaire et les prérequis.
+
+### Preview AWS validé
+
+- Client : https://preview-lf7u--beumerang-foufou-web.amplify.app
+- WebSocket sécurisé : `wss://d3kp759urqvopx.cloudfront.net/ws`
+- Deployment Amplify `preview` : `cpce9qlcyn` (`SUCCEEDED`)
+
+Le preview dédié utilise Amplify, EC2 + Docker/Nginx et CloudFront/WAF. Les tests HTTPS, solo et multijoueur avec deux navigateurs ont été validés sans erreur JavaScript. **Aucune production n’a été déployée.** Les ressources du preview sont conservées selon le choix validé ; toute suppression demande une confirmation explicite.
