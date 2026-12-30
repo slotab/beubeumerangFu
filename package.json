@@ -1,0 +1,30 @@
+{
+  "name": "beumerang-foufou-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "build": "npm run build -w @beumerang/shared && npm run build -w @beumerang/server && npm run build -w @beumerang/web",
+    "pretest": "npm run build -w @beumerang/shared",
+    "test": "npm run test -w @beumerang/shared && npm run test -w @beumerang/server && npm run test -w @beumerang/web",
+    "pretypecheck": "npm run build -w @beumerang/shared",
+    "typecheck": "npm run typecheck -w @beumerang/shared && npm run typecheck -w @beumerang/server && npm run typecheck -w @beumerang/web",
+    "predev:server": "npm run build -w @beumerang/shared",
+    "dev:server": "npm run dev -w @beumerang/server",
+    "predev:web": "npm run build -w @beumerang/shared",
+    "dev:web": "npm run dev -w @beumerang/web"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

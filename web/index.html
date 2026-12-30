@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090c13" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Beumerang Foufou — prototype web</title>
+  </head>
+  <body>
+    <div id="app">
+      <section id="menu" class="menu-panel" aria-labelledby="title">
+        <p class="eyebrow">PROTOTYPE MULTIJOUEUR</p>
+        <h1 id="title">Beumerang Foufou</h1>
+        <p class="intro">Une arène 2D, un boomerang et des rounds autoritaires.</p>
+        <label for="player-name">Nom du joueur</label>
+        <input id="player-name" maxlength="16" value="Joueur" autocomplete="nickname" />
+        <label for="server-url">Serveur en ligne (WSS en production)</label>
+        <input id="server-url" type="url" spellcheck="false" />
+        <div class="actions">
+          <button id="solo" type="button">Solo</button>
+          <button id="online" type="button" class="secondary">En ligne</button>
+        </div>
+        <p id="menu-status" role="status"></p>
+        <p class="hint">En ligne : le serveur attribue les positions, les tirs, les kills et les rounds.</p>
+      </section>
+
+      <section id="game-shell" hidden aria-label="Jeu">
+        <div id="game-container"></div>
+        <footer class="game-footer">
+          <span id="game-status" role="status">Chargement…</span>
+          <button id="leave" type="button">Menu (Échap)</button>
+        </footer>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
